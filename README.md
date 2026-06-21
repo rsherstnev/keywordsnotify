@@ -23,18 +23,29 @@ SQL инъекций. При каждом запуске скрипта осущ
 не осуществляется, но возможна модификация скрипта для расширения соответствующего функционала.
 
 ## Развертывание приложения
-Выполнять из терминала, запущенного из под администратора (должен быть установлен python, pip и git):
-```
+
+### Требования
+- [UV](https://docs.astral.sh/uv/) - современный менеджер пакетов для Python
+- Git
+
+### Установка
+Выполнять из терминала:
+```bash
 git clone https://github.com/rsherstnev/keywordsnotify.git
 cd keywordsnotify
-python -m pip install --upgrade pip
-python -m pip install pipenv
-pipenv shell
-pipenv sync
+uv sync
 ```
-Дальнейший запуск скрипта:
+
+### Запуск скрипта
+```bash
+uv run keywordsnotify.py --login +79632286969 --password yourverysecurepassword --keywords-file ./keywords.txt --groups-file ./groups.txt --profile-id 322 --bot-token yoursecurebottoken --proxy socks5://127.0.0.1:9050
 ```
-keywordsnotify.py --login +79632286969 --password yourverysecurepassword --keywords-file ./keywords.txt --groups-file ./groups.txt --profile-id 322 --bot-token yoursecurebottoken --proxy socks5://127.0.0.1:9050 
+
+Или активируйте виртуальное окружение:
+```bash
+.venv\Scripts\activate  # Windows
+source .venv/bin/activate  # Linux/macOS
+python keywordsnotify.py --login +79632286969 --password yourverysecurepassword --keywords-file ./keywords.txt --groups-file ./groups.txt --profile-id 322 --bot-token yoursecurebottoken --proxy socks5://127.0.0.1:9050
 ```
 ## Описание опций скрипта
 Опция                  | Обязательна ли | Описание
